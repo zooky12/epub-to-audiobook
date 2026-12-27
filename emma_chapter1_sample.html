@@ -29,8 +29,8 @@ h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-heig
 .seg button.active { background:var(--active); color:var(--ink); }
 .seg button:first-child { border-right:1px solid var(--border); }
 .menu-wrap { position:relative; }
-.options-panel { display:none; position:absolute; right:0; top:calc(100% + 6px); width:min(390px, calc(100vw - 1rem)); max-height:min(78vh, 680px); overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; box-shadow:0 10px 28px rgba(0,0,0,.16); z-index:30; font-family:system-ui, sans-serif; font-size:.85rem; }
-.menu-wrap.open .options-panel { display:block; }
+.options-panel { display:none; position:fixed; left:8px; top:0; width:min(390px, calc(100vw - 1rem)); max-height:min(78vh, 680px); overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; box-shadow:0 10px 28px rgba(0,0,0,.16); z-index:30; font-family:system-ui, sans-serif; font-size:.85rem; }
+.menu-wrap.open .options-panel, .options-panel.open { display:block; }
 .optsub { color:var(--muted); font-size:.78rem; margin-bottom:.55rem; line-height:1.35; }
 .optrow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .7rem; margin:.45rem 0; }
 .optrow label { display:inline-flex; align-items:center; gap:.3rem; color:var(--muted); }
@@ -78,7 +78,6 @@ h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-heig
 .lookup-popup .ex { color:var(--muted); font-style:italic; margin-left:.6rem; font-size:.78rem; }
 .lookup-float { position:fixed; z-index:55; background:var(--accent); color:var(--card); border:0; border-radius:999px; padding:6px 12px; font:700 .8rem system-ui, sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.4); cursor:pointer; }
 .lookup-float[hidden] { display:none; }
-@media (max-width: 560px) { .options-panel { width:min(360px, calc(100vw - .6rem)); max-height:calc(100vh - 120px); } }
 </style></head>
 <body>
 <header><div class="inner" style="padding-bottom:0">
@@ -171,6 +170,24 @@ const chapterSelect = document.getElementById('chapterSelect');
 const pageSelect = document.getElementById('pageSelect');
 const menuWrap = document.getElementById('menuWrap');
 const optionsBtn = document.getElementById('optionsBtn');
+const optionsPanelEl = document.getElementById('optionsPanel');
+// Move the panel out of the sticky header so fixed positioning is relative to the viewport.
+if (optionsPanelEl) document.body.appendChild(optionsPanelEl);
+function positionOptionsPanel() {
+  if (!optionsPanelEl || !optionsBtn) return;
+  const rect = optionsBtn.getBoundingClientRect();
+  const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+  const margin = 8;
+  const width = Math.min(390, vw - margin * 2);
+  let left = rect.right - width;
+  left = Math.max(margin, Math.min(vw - width - margin, left));
+  const top = Math.max(margin, rect.bottom + 6);
+  optionsPanelEl.style.left = left + 'px';
+  optionsPanelEl.style.top = top + 'px';
+  optionsPanelEl.style.width = width + 'px';
+  optionsPanelEl.style.maxHeight = Math.max(160, vh - top - margin) + 'px';
+}
 let cards = [];
 let cardById = {};
 
@@ -563,18 +580,27 @@ pageSelect.addEventListener('change', () => selectPage(curChapter, +pageSelect.v
 
 function closeOptions() {
   menuWrap.classList.remove('open');
+  if (optionsPanelEl) optionsPanelEl.classList.remove('open');
   optionsBtn.setAttribute('aria-expanded', 'false');
   optionsBtn.textContent = '⚙️ Opcions ▾';
 }
 optionsBtn.addEventListener('click', e => {
   e.stopPropagation();
   const open = menuWrap.classList.toggle('open');
+  if (optionsPanelEl) {
+    optionsPanelEl.classList.toggle('open', open);
+    if (open) positionOptionsPanel();
+  }
   optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   optionsBtn.textContent = open ? '⚙️ Opcions ▴' : '⚙️ Opcions ▾';
 });
 document.addEventListener('click', e => {
-  if (menuWrap.classList.contains('open') && !menuWrap.contains(e.target)) closeOptions();
+  if (!menuWrap.classList.contains('open')) return;
+  if (menuWrap.contains(e.target)) return;
+  if (optionsPanelEl && optionsPanelEl.contains(e.target)) return;
+  closeOptions();
 });
+window.addEventListener('resize', () => { if (menuWrap.classList.contains('open')) positionOptionsPanel(); });
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeOptions(); });
 window.addEventListener('beforeunload', saveProgress);
 window.addEventListener('pagehide', () => mediaStop());
