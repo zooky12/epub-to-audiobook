@@ -5,15 +5,19 @@
 :root {
   --bg:#faf7f0; --card:#ffffff; --ink:#2d2a26; --muted:#6d665c; --accent:#8b5e34;
   --active:#fff3d6; --border:#e5ded1; --header:rgba(250,247,240,.96); --btn:#ffffff;
+  --page-font: Georgia, 'Times New Roman', serif;
+  --page-size: 17px;
+  --page-lh: 1.55;
+  --page-max: 880px;
 }
 [data-theme="dark"] {
   --bg:#14161a; --card:#1e2127; --ink:#e8e6e1; --muted:#9aa1ab; --accent:#e0b36a;
   --active:#2b2f38; --border:#323842; --header:rgba(20,22,26,.96); --btn:#252a32;
 }
 * { box-sizing: border-box; }
-body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink); line-height:1.55; transition:background .18s,color .18s; }
+body { margin:0; font-family: var(--page-font); background:var(--bg); color:var(--ink); line-height:var(--page-lh); transition:background .18s,color .18s; }
 header { position: sticky; top:0; z-index:10; background:var(--header); backdrop-filter:blur(6px); border-bottom:1px solid var(--border); padding:.65rem 1rem .55rem; }
-.inner { max-width: 880px; margin: 0 auto 4rem; padding: 0 1rem; }
+.inner { max-width: var(--page-max); margin: 0 auto 4rem; padding: 0 1rem; }
 h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-height:1.25; }
 .h1sub { font-weight:normal; color:var(--muted); font-size:.88rem; }
 .controls { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; font-family:system-ui, sans-serif; font-size:.85rem; }
@@ -25,7 +29,7 @@ h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-heig
 .seg button.active { background:var(--active); color:var(--ink); }
 .seg button:first-child { border-right:1px solid var(--border); }
 .menu-wrap { position:relative; }
-.options-panel { display:none; position:absolute; right:0; top:calc(100% + 6px); width:min(360px, calc(100vw - 2rem)); background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; box-shadow:0 10px 28px rgba(0,0,0,.16); z-index:30; font-family:system-ui, sans-serif; font-size:.85rem; }
+.options-panel { display:none; position:absolute; right:0; top:calc(100% + 6px); width:min(390px, calc(100vw - 1rem)); max-height:min(78vh, 680px); overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:.7rem .8rem; box-shadow:0 10px 28px rgba(0,0,0,.16); z-index:30; font-family:system-ui, sans-serif; font-size:.85rem; }
 .menu-wrap.open .options-panel { display:block; }
 .optsub { color:var(--muted); font-size:.78rem; margin-bottom:.55rem; line-height:1.35; }
 .optrow { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .7rem; margin:.45rem 0; }
@@ -39,11 +43,42 @@ h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-heig
 .sentence.active { background:var(--active); border-color:var(--accent); }
 .num { width:2.1rem; flex:0 0 auto; color:var(--muted); font-family:system-ui, sans-serif; font-size:.78rem; text-align:right; padding-top:.25rem; }
 .body { flex:1; min-width:0; }
-.en { font-size:1.06rem; }
+.en { font-size:var(--page-size); }
 .playbtn { border:1px solid var(--border); background:var(--btn); color:var(--accent); border-radius:50%; width:1.75rem; height:1.75rem; line-height:1.45rem; margin-right:.45rem; cursor:pointer; vertical-align:baseline; font-size:.7rem; }
 .sentence.active .playbtn { border-color:var(--accent); }
-.ca { color:var(--muted); font-family: system-ui, sans-serif; font-size:.88rem; margin-top:.22rem; padding-left:2.25rem; }
-@media (max-width: 560px) { h1 { font-size:1.08rem; } .controls { gap:.4rem; } .controls button, .controls select, .dl { padding:.32rem .65rem; font-size:.82rem; } .en { font-size:1rem; } .ca { padding-left:0; } .sentence { gap:.3rem; padding:.65rem .7rem; } .num { width:1.65rem; } }
+.ca { color:var(--muted); font-family: system-ui, sans-serif; font-size:calc(var(--page-size) * 0.83); margin-top:.22rem; padding-left:2.25rem; }
+@media (max-width: 560px) { h1 { font-size:1.08rem; } .controls { gap:.4rem; } .controls button, .controls select, .dl { padding:.32rem .65rem; font-size:.82rem; } .ca { padding-left:0; } .sentence { gap:.3rem; padding:.65rem .7rem; } .num { width:1.65rem; } }
+
+.opt-section { border-top:1px solid var(--border); padding-top:.5rem; margin-top:.45rem; display:flex; flex-direction:column; gap:.3rem; }
+.opt-title { font-weight:700; color:var(--ink); font-size:.8rem; }
+.opt-section label { display:flex; align-items:center; justify-content:space-between; gap:.6rem; color:var(--muted); margin:.1rem 0; }
+.options-panel select, .options-panel input[type=search], .options-panel input[type=text] { background:var(--btn); border:1px solid var(--border); color:var(--ink); border-radius:8px; padding:.28rem .45rem; font-family:inherit; font-size:.84rem; }
+.options-panel select { max-width:190px; }
+.options-panel input[type=search], .options-panel input[type=text] { flex:1 1 auto; min-width:0; }
+.options-panel input[type=range] { width:110px; accent-color:var(--accent); }
+.options-panel input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
+.options-panel .info { color:var(--accent); font-size:.78rem; }
+.opt-btn { background:var(--btn); color:var(--ink); border:1px solid var(--border); border-radius:999px; padding:.3rem .65rem; font-size:.8rem; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.opt-btn:hover { border-color:var(--accent); }
+.search-results, .bookmark-list { display:flex; flex-direction:column; gap:.3rem; max-height:170px; overflow-y:auto; }
+.search-item, .bm-item { text-align:left; background:var(--btn); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:.35rem .5rem; font-size:.76rem; font-family:inherit; }
+.search-item { cursor:pointer; }
+.search-item:hover, .bm-item:hover { border-color:var(--accent); }
+.search-item .sub, .bm-item .sub { color:var(--muted); font-size:.7rem; display:block; margin-top:2px; }
+.bm-item { display:flex; align-items:flex-start; justify-content:space-between; gap:.4rem; cursor:default; }
+.bm-item .bm-text { flex:1 1 auto; min-width:0; cursor:pointer; }
+.bm-item .bm-del { background:transparent; border:0; color:#e05252; cursor:pointer; font-size:.8rem; padding:.1rem .25rem; }
+.lookup-popup { position:fixed; z-index:60; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(420px, calc(100vw - 24px)); max-height:55vh; overflow-y:auto; background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:12px; padding:.75rem .9rem; box-shadow:0 12px 32px rgba(0,0,0,.45); font-family:system-ui, sans-serif; font-size:.84rem; }
+.lookup-popup[hidden] { display:none; }
+.lookup-popup h3 { margin:0 0 .35rem; font-size:1rem; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.lookup-popup .close { background:transparent; border:0; color:var(--muted); font-size:1.1rem; cursor:pointer; }
+.lookup-popup .meaning { margin:.4rem 0; }
+.lookup-popup .pos { color:var(--accent); font-style:italic; font-size:.78rem; }
+.lookup-popup .def { margin:.2rem 0 0 .6rem; }
+.lookup-popup .ex { color:var(--muted); font-style:italic; margin-left:.6rem; font-size:.78rem; }
+.lookup-float { position:fixed; z-index:55; background:var(--accent); color:var(--card); border:0; border-radius:999px; padding:6px 12px; font:700 .8rem system-ui, sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.4); cursor:pointer; }
+.lookup-float[hidden] { display:none; }
+@media (max-width: 560px) { .options-panel { width:min(360px, calc(100vw - .6rem)); max-height:calc(100vh - 120px); } }
 </style></head>
 <body>
 <header><div class="inner" style="padding-bottom:0">
@@ -65,11 +100,39 @@ h1 { font-size: 1.2rem; margin: .05rem 0 .35rem; letter-spacing:.01em; line-heig
         </div>
         <div class="optrow">
           <label>Velocitat <select id="speed">
-            <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+            <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value="2.5">2.5×</option>
           </select></label>
           <button id="themeBtn" title="Canvia entre mode clar i fosc">🌙 Mode fosc</button>
         </div>
-        
+        <div class="info" id="progressInfo"></div>
+        <div class="opt-section">
+          <div class="opt-title">Reproducció</div>
+          <label>Salt <select id="skipSelect"><option value="10">10 s</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select></label>
+          <label>Aturada automàtica <select id="sleepTimer"><option value="">Desactivada</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="chapter">Fi del capítol</option></select></label>
+          <label>Desplaçament automàtic <input type="checkbox" id="autoScrollChk" checked></label>
+          <label>Mantenir pantalla encesa <input type="checkbox" id="keepAwakeChk"></label>
+        </div>
+        <div class="opt-section">
+          <div class="opt-title">Lectura</div>
+          <label>Tipografia <select id="readerFont"><option value="serif">Serif</option><option value="sans">Sans</option></select></label>
+          <label>Mida del text <input type="range" id="readerFontSize" min="14" max="26" step="1" value="17"> <span id="readerFontSizeVal">17px</span></label>
+          <label>Alçada de línia <input type="range" id="readerLineHeight" min="1.3" max="2" step="0.05" value="1.55"> <span id="readerLineHeightVal">1.55</span></label>
+          <label>Amplada <input type="range" id="readerMaxWidth" min="600" max="1200" step="20" value="880"> <span id="readerMaxWidthVal">880px</span></label>
+        </div>
+        <div class="opt-section">
+          <div class="opt-title">Cerca al llibre</div>
+          <input type="search" id="bookSearchInput" placeholder="Cerca text…">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="opt-section">
+          <div class="opt-title">Marcadors i notes</div>
+          <div class="optrow"><input type="text" id="bookmarkNote" placeholder="Nota (opcional)"><button type="button" class="opt-btn" id="addBookmarkBtn">🔖 Afegeix</button></div>
+          <div class="bookmark-list" id="bookmarkList"></div>
+        </div>
+        <div class="opt-section">
+          <div class="opt-title">Consulta un mot</div>
+          <div class="optrow"><input type="text" id="lookupInput" placeholder="Mot en anglès…"><button type="button" class="opt-btn" id="lookupBtn">Consulta</button></div>
+        </div>
         <div id="status" class="status">Prem una frase per començar</div>
       </div>
     </div>
@@ -114,7 +177,110 @@ let cardById = {};
 function rate() { return Number(speedEl.value) || 1; }
 function setStatus(t) { statusEl.textContent = t; }
 function updateModeUI() { modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode)); }
+
 function updatePlayBtnLabel() { playBtn.textContent = resumeOffset > 0.2 ? '▶ Continua' : '▶ Escolta'; }
+
+function resumeAudioPlayback() {
+  if (!audio.paused) { audio.play().catch(() => {}); return; }
+  const tryPlay = (stage) => {
+    const p = audio.play();
+    if (!p || !p.catch) return;
+    p.catch(() => {
+      if (stage === 0) setTimeout(() => tryPlay(1), 120);
+      else if (stage === 1) {
+        const wasMuted = audio.muted;
+        audio.muted = true;
+        const mp = audio.play();
+        if (mp && mp.then) mp.then(() => { audio.muted = wasMuted; }).catch(() => {
+          audio.muted = wasMuted;
+          const t = audio.currentTime;
+          try { audio.load(); } catch (e) {}
+          try { audio.currentTime = t; } catch (e) {}
+          audio.play().catch(() => {});
+        });
+      }
+    });
+  };
+  tryPlay(0);
+}
+
+// In-app background playback (Capacitor MediaPlayback native foreground service)
+const MP = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MediaPlayback) || null;
+let mpStarted = false;
+let mpLastUpdate = 0;
+function mediaSubtitle() {
+  const u = UNIT_BY_ID[current];
+  const ch = u ? CHAPTERS[u.c] : null;
+  return ch ? ch.title : '';
+}
+function mediaSentence() {
+  const u = UNIT_BY_ID[current];
+  if (!u) return '';
+  const text = String(u.a2 || u.ca || '').replace(/\s+/g, ' ').trim();
+  return text.length > 150 ? text.slice(0, 147) + '…' : text;
+}
+function mediaPayload(playingState) {
+  return {
+    title: 'Emma — Easy English (A2) + Català',
+    subtitle: mediaSentence() || mediaSubtitle(),
+    chapter: mediaSubtitle(),
+    positionSec: audio.currentTime || 0,
+    durationSec: isFinite(audio.duration) ? audio.duration : 0,
+    playing: typeof playingState === 'boolean' ? playingState : playing,
+  };
+}
+function updateMediaMetadata() {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Emma — Easy English (A2) + Català',
+      artist: mediaSentence() || mediaSubtitle() || 'Home Control',
+      album: mediaSubtitle(),
+    });
+    navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  } catch (e) {}
+}
+function mediaUpdate(force, playingState) {
+  if (!MP || !mpStarted) return;
+  const now = Date.now();
+  if (!force && now - mpLastUpdate < 900) return;
+  mpLastUpdate = now;
+  MP.update(mediaPayload(playingState)).catch(() => {});
+}
+function mediaEnsurePlaying() {
+  if (!MP) return;
+  updateMediaMetadata();
+  if (!mpStarted) { mpStarted = true; mpLastUpdate = Date.now(); MP.start(mediaPayload(true)).catch(() => {}); }
+  else { mpLastUpdate = Date.now(); MP.update(mediaPayload(true)).catch(() => {}); }
+}
+function mediaStop() {
+  if (!MP || !mpStarted) return;
+  mpStarted = false;
+  MP.stop().catch(() => {});
+}
+if (MP && MP.addListener) {
+  MP.addListener('transport', (ev) => {
+    const action = ev && ev.action;
+    if (action === 'play') { if (!playing) playBtn.click(); else resumeAudioPlayback(); }
+    else if (action === 'pause') { if (playing) stopPlayback(); else mediaUpdate(true, false); }
+    else if (action === 'seek') {
+      let t = Math.max(0, (Number(ev.positionMs) || 0) / 1000);
+      if (isFinite(audio.duration)) t = Math.min(audio.duration, t);
+      audio.currentTime = t;
+      mediaUpdate(true);
+    }
+  });
+}
+if ('mediaSession' in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler('play', () => { if (!playing) playBtn.click(); else resumeAudioPlayback(); });
+    navigator.mediaSession.setActionHandler('pause', () => { if (playing) stopPlayback(); });
+    navigator.mediaSession.setActionHandler('seekto', (d) => { if (d.seekTime != null) audio.currentTime = d.seekTime; });
+  } catch (e) {}
+}
+audio.addEventListener('play', () => mediaEnsurePlaying());
+audio.addEventListener('pause', () => { if (!audio.ended) mediaUpdate(true, false); updateMediaMetadata(); });
+audio.addEventListener('timeupdate', () => mediaUpdate(false));
 
 function pagesFor(ci) {
   const ids = CHAPTER_UNITS[ci];
@@ -159,7 +325,7 @@ function scrollActiveIntoView() {
 }
 function setActive(id, scroll = true) {
   Object.values(cardById).forEach(c => c.classList.toggle('active', +c.dataset.i === id));
-  if (scroll) requestAnimationFrame(scrollActiveIntoView);
+  if (scroll && readerSettings.autoScroll !== false) requestAnimationFrame(scrollActiveIntoView);
 }
 function renderPage(ci, pageIdx) {
   curChapter = ci;
@@ -269,6 +435,7 @@ async function playUnit(id, offset = 0) {
   sentenceEnd = u.e;
   playing = true;
   playBtn.classList.add('active');
+  mediaEnsurePlaying();
   const ok = await loadChapter(u.c, u.s + resumeOffset);
   if (!ok || !playing || current !== id) return;
   audio.playbackRate = rate();
@@ -389,6 +556,7 @@ function selectPage(ci, pi) {
 }
 function updateChapterMeta() {
   // status only; metadata selects already updated
+  updateReaderProgress();
 }
 chapterSelect.addEventListener('change', () => selectPage(+chapterSelect.value, 0));
 pageSelect.addEventListener('change', () => selectPage(curChapter, +pageSelect.value));
@@ -409,6 +577,7 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeOptions(); });
 window.addEventListener('beforeunload', saveProgress);
+window.addEventListener('pagehide', () => mediaStop());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveProgress(); });
 audio.addEventListener('error', () => {
   playing = false;
@@ -435,6 +604,380 @@ try {
 speedEl.addEventListener('change', () => {
   try { localStorage.setItem('emma-speed', speedEl.value); } catch (e) {}
 });
+
+// ---- Reader options (settings, sleep timer, skip, typography, search, bookmarks, lookup) ----
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const READER_BOOK_KEY = (() => {
+  try {
+    const m = location.pathname.match(/^\/books\/([^/]+)\/([^/]+)\//);
+    if (m) return decodeURIComponent(m[1]) + '/' + decodeURIComponent(m[2]);
+  } catch (e) {}
+  return 'emma';
+})();
+const READER_SETTINGS_KEY = 'readerSettings';
+const readerDefaultFontSize = (typeof window !== 'undefined' && window.innerWidth <= 560) ? 16 : 17;
+const readerSettings = { font: 'serif', fontSize: readerDefaultFontSize, lineHeight: 1.55, maxWidth: 880, autoScroll: true, keepAwake: false, skip: 15 };
+try { Object.assign(readerSettings, JSON.parse(localStorage.getItem(READER_SETTINGS_KEY) || '{}')); } catch (e) {}
+function saveReaderSettings() { try { localStorage.setItem(READER_SETTINGS_KEY, JSON.stringify(readerSettings)); } catch (e) {} }
+
+const readerFontEl = document.getElementById('readerFont');
+const readerFontSizeEl = document.getElementById('readerFontSize');
+const readerLineHeightEl = document.getElementById('readerLineHeight');
+const readerMaxWidthEl = document.getElementById('readerMaxWidth');
+const readerFontSizeVal = document.getElementById('readerFontSizeVal');
+const readerLineHeightVal = document.getElementById('readerLineHeightVal');
+const readerMaxWidthVal = document.getElementById('readerMaxWidthVal');
+const autoScrollChk = document.getElementById('autoScrollChk');
+const keepAwakeChk = document.getElementById('keepAwakeChk');
+const skipSelect = document.getElementById('skipSelect');
+const sleepSelect = document.getElementById('sleepTimer');
+const progressInfoEl = document.getElementById('progressInfo');
+
+function applyTypography() {
+  const root = document.documentElement.style;
+  root.setProperty('--page-font', readerSettings.font === 'sans' ? 'system-ui, -apple-system, sans-serif' : 'Georgia, "Times New Roman", serif');
+  root.setProperty('--page-size', Math.max(12, Number(readerSettings.fontSize) || 17) + 'px');
+  root.setProperty('--page-lh', String(Math.max(1.1, Number(readerSettings.lineHeight) || 1.55)));
+  root.setProperty('--page-max', Math.max(480, Number(readerSettings.maxWidth) || 880) + 'px');
+  if (readerFontEl) readerFontEl.value = readerSettings.font === 'sans' ? 'sans' : 'serif';
+  if (readerFontSizeEl) readerFontSizeEl.value = String(readerSettings.fontSize);
+  if (readerLineHeightEl) readerLineHeightEl.value = String(readerSettings.lineHeight);
+  if (readerMaxWidthEl) readerMaxWidthEl.value = String(readerSettings.maxWidth);
+  if (readerFontSizeVal) readerFontSizeVal.textContent = Math.round(Number(readerSettings.fontSize) || 17) + 'px';
+  if (readerLineHeightVal) readerLineHeightVal.textContent = String(Number(readerSettings.lineHeight || 1.55).toFixed(2).replace(/0$/, ''));
+  if (readerMaxWidthVal) readerMaxWidthVal.textContent = Math.round(Number(readerSettings.maxWidth) || 880) + 'px';
+  if (autoScrollChk) autoScrollChk.checked = readerSettings.autoScroll !== false;
+  if (keepAwakeChk) keepAwakeChk.checked = Boolean(readerSettings.keepAwake);
+  if (skipSelect) skipSelect.value = String(readerSettings.skip || 15);
+}
+applyTypography();
+if (readerFontEl) readerFontEl.addEventListener('change', () => { readerSettings.font = readerFontEl.value; saveReaderSettings(); applyTypography(); });
+if (readerFontSizeEl) readerFontSizeEl.addEventListener('input', () => { readerSettings.fontSize = Number(readerFontSizeEl.value) || 17; saveReaderSettings(); applyTypography(); });
+if (readerLineHeightEl) readerLineHeightEl.addEventListener('input', () => { readerSettings.lineHeight = Number(readerLineHeightEl.value) || 1.55; saveReaderSettings(); applyTypography(); });
+if (readerMaxWidthEl) readerMaxWidthEl.addEventListener('input', () => { readerSettings.maxWidth = Number(readerMaxWidthEl.value) || 880; saveReaderSettings(); applyTypography(); });
+if (autoScrollChk) autoScrollChk.addEventListener('change', () => { readerSettings.autoScroll = autoScrollChk.checked; saveReaderSettings(); });
+
+// Skip (+/- seconds) for native media controls
+function pushSkipToNative() {
+  try {
+    const mp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MediaPlayback;
+    if (mp && mp.setSkipSeconds) mp.setSkipSeconds({ seconds: Number(readerSettings.skip) || 15 }).catch(() => {});
+  } catch (e) {}
+}
+function skipBy(delta) {
+  if (loadedChapter < 0) return;
+  const maxT = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (Number(CHAPTERS[loadedChapter].duration) || 0);
+  const t = Math.max(0, Math.min(maxT ? Math.max(0, maxT - 0.05) : Infinity, (audio.currentTime || 0) + delta));
+  seekAudio(t);
+}
+if (skipSelect) skipSelect.addEventListener('change', () => { readerSettings.skip = Number(skipSelect.value) || 15; saveReaderSettings(); pushSkipToNative(); });
+pushSkipToNative();
+if ('mediaSession' in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler('seekbackward', (d) => skipBy(-((d && d.seekOffset) || readerSettings.skip)));
+    navigator.mediaSession.setActionHandler('seekforward', (d) => skipBy(((d && d.seekOffset) || readerSettings.skip)));
+  } catch (e) {}
+}
+
+// Sleep timer
+let sleepTimeout = null;
+let sleepChapterTarget = -1;
+let sleepFadeTimer = null;
+function clearSleepTimer() {
+  if (sleepTimeout) { clearTimeout(sleepTimeout); sleepTimeout = null; }
+  sleepChapterTarget = -1;
+}
+function fadeOutAndPause() {
+  if (sleepFadeTimer) { clearInterval(sleepFadeTimer); sleepFadeTimer = null; }
+  if (audio.paused) { audio.volume = 1; return; }
+  const original = audio.volume || 1;
+  let step = 0;
+  const steps = 12;
+  sleepFadeTimer = setInterval(() => {
+    step++;
+    audio.volume = Math.max(0, original * (1 - step / steps));
+    if (step >= steps) {
+      clearInterval(sleepFadeTimer);
+      sleepFadeTimer = null;
+      stopPlayback();
+      audio.volume = original;
+    }
+  }, 500);
+}
+function applySleepTimer() {
+  clearSleepTimer();
+  const v = sleepSelect ? sleepSelect.value : '';
+  if (!v) return;
+  if (v === 'chapter') { sleepChapterTarget = curChapter; return; }
+  const mins = Number(v);
+  if (mins > 0) {
+    sleepTimeout = setTimeout(() => {
+      sleepTimeout = null;
+      fadeOutAndPause();
+      if (sleepSelect) sleepSelect.value = '';
+    }, mins * 60000);
+  }
+}
+if (sleepSelect) sleepSelect.addEventListener('change', applySleepTimer);
+audio.addEventListener('timeupdate', () => {
+  if (sleepChapterTarget >= 0) {
+    const curU = UNIT_BY_ID[current];
+    const ch = Math.max(loadedChapter, curU ? curU.c : -1);
+    if (ch > sleepChapterTarget) {
+      sleepChapterTarget = -1;
+      if (sleepSelect) sleepSelect.value = '';
+      fadeOutAndPause();
+    }
+  }
+});
+
+// Keep screen on
+let wakeLock = null;
+async function releaseWakeLock() { if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; } }
+async function updateWakeLock() {
+  if (!readerSettings.keepAwake || audio.paused) { releaseWakeLock(); return; }
+  if (!('wakeLock' in navigator) || wakeLock || document.visibilityState !== 'visible') return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch (e) { wakeLock = null; }
+}
+if (keepAwakeChk) keepAwakeChk.addEventListener('change', () => { readerSettings.keepAwake = keepAwakeChk.checked; saveReaderSettings(); updateWakeLock(); });
+audio.addEventListener('play', updateWakeLock);
+audio.addEventListener('pause', updateWakeLock);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updateWakeLock(); });
+
+// Progress info
+function fmtTime(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') : m + ':' + String(s).padStart(2, '0');
+}
+function chapterBookOffset(ci) { let t = 0; for (let i = 0; i < ci; i++) t += Number(CHAPTERS[i].duration) || 0; return t; }
+function updateReaderProgress() {
+  if (!progressInfoEl) return;
+  let total = 0;
+  CHAPTERS.forEach(c => { total += Number(c.duration) || 0; });
+  if (!total) { progressInfoEl.textContent = ''; return; }
+  const u = current >= 0 ? UNIT_BY_ID[current] : null;
+  const ci = loadedChapter >= 0 ? loadedChapter : (u ? u.c : 0);
+  const chDur = Number(CHAPTERS[ci] && CHAPTERS[ci].duration) || 0;
+  const uIdx = u && u.c === ci ? u : null;
+  const tInCh = loadedChapter === ci && audio.readyState >= 1 ? (audio.currentTime || 0) : (uIdx ? uIdx.s : 0);
+  const clamped = Math.max(0, chDur ? Math.min(tInCh, chDur) : tInCh);
+  const pos = chapterBookOffset(ci) + clamped;
+  const pct = Math.min(100, Math.max(0, (pos / total) * 100));
+  const chLeft = Math.max(0, chDur - clamped);
+  progressInfoEl.textContent = pct.toFixed(0) + '% · capítol ' + fmtTime(chLeft) + ' · llibre ' + fmtTime(total - pos);
+}
+audio.addEventListener('timeupdate', updateReaderProgress);
+audio.addEventListener('loadedmetadata', updateReaderProgress);
+audio.addEventListener('seeked', updateReaderProgress);
+
+// Jump to a unit (from search, bookmarks)
+function jumpToUnit(id) {
+  const u = UNIT_BY_ID[id];
+  if (!u) return;
+  const loc = locateUnit(id);
+  playing = false;
+  audio.pause();
+  playBtn.classList.remove('active');
+  current = id;
+  resumeOffset = 0;
+  sentenceEnd = u.e;
+  renderPage(loc.chapter, loc.page);
+  setActive(current, true);
+  updatePlayBtnLabel();
+  updateChapterMeta();
+  loadChapter(u.c, u.s).then(() => { audio.playbackRate = rate(); });
+  setStatus('Frase ' + (id + 1) + ' / ' + UNITS.length + ' · ' + CHAPTERS[u.c].title);
+  closeOptions();
+  saveProgress();
+}
+
+// Search in book
+const bookSearchInput = document.getElementById('bookSearchInput');
+const searchResultsEl = document.getElementById('searchResults');
+let searchTimer = null;
+function renderBookSearch() {
+  if (!searchResultsEl) return;
+  const q = (bookSearchInput ? bookSearchInput.value : '').trim().toLowerCase();
+  searchResultsEl.innerHTML = '';
+  if (q.length < 2) return;
+  const out = [];
+  for (let i = 0; i < UNITS.length; i++) {
+    const u = UNITS[i];
+    if ((u.a2 || '').toLowerCase().includes(q) || (u.ca || '').toLowerCase().includes(q)) out.push(u.id);
+    if (out.length >= 60) break;
+  }
+  if (!out.length) { searchResultsEl.innerHTML = '<div class="sub">Cap resultat.</div>'; return; }
+  for (const id of out) {
+    const u = UNIT_BY_ID[id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'search-item';
+    btn.innerHTML = escHtml(CHAPTERS[u.c].title) + '<span class="sub">' + escHtml(String(u.a2 || '').slice(0, 140)) + '</span>';
+    btn.addEventListener('click', () => jumpToUnit(id));
+    searchResultsEl.appendChild(btn);
+  }
+}
+if (bookSearchInput) bookSearchInput.addEventListener('input', () => {
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { searchTimer = null; renderBookSearch(); }, 220);
+});
+
+// Bookmarks & notes
+const READER_BOOKMARKS_KEY = 'readerBookmarks:' + READER_BOOK_KEY;
+let readerBookmarks = [];
+try { readerBookmarks = JSON.parse(localStorage.getItem(READER_BOOKMARKS_KEY) || '[]') || []; } catch (e) { readerBookmarks = []; }
+const bookmarkListEl = document.getElementById('bookmarkList');
+const bookmarkNoteEl = document.getElementById('bookmarkNote');
+const addBookmarkBtn = document.getElementById('addBookmarkBtn');
+function saveReaderBookmarks() { try { localStorage.setItem(READER_BOOKMARKS_KEY, JSON.stringify(readerBookmarks)); } catch (e) {} }
+function renderBookmarkList() {
+  if (!bookmarkListEl) return;
+  bookmarkListEl.innerHTML = '';
+  if (!readerBookmarks.length) { bookmarkListEl.innerHTML = '<div class="sub">Encara no hi ha marcadors.</div>'; return; }
+  readerBookmarks.forEach((bm) => {
+    const row = document.createElement('div');
+    row.className = 'bm-item';
+    const textEl = document.createElement('div');
+    textEl.className = 'bm-text';
+    textEl.innerHTML = escHtml((bm.chapter || '') + (bm.note ? ' · 🔖 ' + bm.note : '')) +
+      '<span class="sub">' + escHtml(String(bm.text || '').slice(0, 120)) + '</span>';
+    textEl.addEventListener('click', () => {
+      const id = Math.max(0, Math.min(UNITS.length - 1, Number(bm.unit) || 0));
+      if (UNIT_BY_ID[id]) jumpToUnit(id);
+    });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'bm-del';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'Esborra el marcador');
+    del.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      readerBookmarks = readerBookmarks.filter((b) => b.id !== bm.id);
+      saveReaderBookmarks();
+      renderBookmarkList();
+    });
+    row.appendChild(textEl);
+    row.appendChild(del);
+    bookmarkListEl.appendChild(row);
+  });
+}
+renderBookmarkList();
+if (addBookmarkBtn) addBookmarkBtn.addEventListener('click', () => {
+  const id = (current >= 0 && UNIT_BY_ID[current]) ? current : (CHAPTER_UNITS[curChapter] && CHAPTER_UNITS[curChapter][0]);
+  const u = UNIT_BY_ID[id];
+  if (!u) return;
+  readerBookmarks.unshift({
+    id: Date.now() + Math.random(),
+    unit: u.id,
+    text: u.a2 || '',
+    chapter: CHAPTERS[u.c].title,
+    note: (bookmarkNoteEl && bookmarkNoteEl.value ? bookmarkNoteEl.value.trim() : '').slice(0, 300),
+    createdAt: Date.now(),
+  });
+  if (bookmarkNoteEl) bookmarkNoteEl.value = '';
+  saveReaderBookmarks();
+  renderBookmarkList();
+});
+
+// Dictionary lookup (server proxy first, public API fallback for static hosting)
+const lookupPopup = document.createElement('div');
+lookupPopup.className = 'lookup-popup';
+lookupPopup.hidden = true;
+document.body.appendChild(lookupPopup);
+const lookupCache = new Map();
+async function fetchDictionary(word) {
+  try {
+    const res = await fetch('/api/dictionary?word=' + encodeURIComponent(word), { cache: 'no-store' });
+    if (res.ok) {
+      const d = await res.json();
+      if (d && Array.isArray(d.meanings)) return d;
+    }
+  } catch (e) {}
+  const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word), { cache: 'no-store' });
+  if (!res.ok) throw new Error(res.status === 404 ? 'No definition found.' : ('HTTP ' + res.status));
+  const arr = await res.json();
+  const first = Array.isArray(arr) ? arr[0] : arr;
+  if (!first || !first.meanings) throw new Error('No definition found.');
+  const phonetic = first.phonetic || ((first.phonetics || []).find((p) => p && p.text) || {}).text || '';
+  return { word: first.word || word, phonetic, meanings: first.meanings };
+}
+async function lookupWord(rawWord) {
+  const word = String(rawWord || '').trim().toLowerCase().replace(/^[^a-z]+|[^a-z'-]+$/g, '');
+  if (!/^[a-z][a-z'-]{0,40}$/.test(word)) return;
+  lookupPopup.hidden = false;
+  lookupPopup.innerHTML = '<h3>🔍 ' + escHtml(word) + '<button type="button" class="close" aria-label="Tanca">✕</button></h3><div>Buscant…</div>';
+  lookupPopup.querySelector('.close').addEventListener('click', () => { lookupPopup.hidden = true; });
+  try {
+    let data = lookupCache.get(word);
+    if (!data) { data = await fetchDictionary(word); lookupCache.set(word, data); }
+    let html = '<h3>🔍 ' + escHtml(data.word || word) + (data.phonetic ? ' <span class="sub">' + escHtml(data.phonetic) + '</span>' : '') +
+      '<button type="button" class="close" aria-label="Tanca">✕</button></h3>';
+    for (const m of data.meanings || []) {
+      html += '<div class="meaning"><div class="pos">' + escHtml(m.partOfSpeech || '') + '</div>';
+      for (const d of m.definitions || []) {
+        html += '<div class="def">• ' + escHtml(d.definition || '') + '</div>';
+        if (d.example) html += '<div class="ex">“' + escHtml(d.example) + '”</div>';
+      }
+      html += '</div>';
+    }
+    lookupPopup.innerHTML = html;
+    lookupPopup.querySelector('.close').addEventListener('click', () => { lookupPopup.hidden = true; });
+  } catch (err) {
+    lookupPopup.innerHTML = '<h3>🔍 ' + escHtml(word) + '<button type="button" class="close" aria-label="Tanca">✕</button></h3><div>' + escHtml(err && err.message ? err.message : 'Lookup failed') + '</div>';
+    lookupPopup.querySelector('.close').addEventListener('click', () => { lookupPopup.hidden = true; });
+  }
+}
+const lookupInput = document.getElementById('lookupInput');
+const lookupBtn = document.getElementById('lookupBtn');
+if (lookupBtn) lookupBtn.addEventListener('click', () => lookupWord(lookupInput ? lookupInput.value : ''));
+if (lookupInput) lookupInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lookupWord(lookupInput.value); } });
+const lookupFloat = document.createElement('button');
+lookupFloat.type = 'button';
+lookupFloat.className = 'lookup-float';
+lookupFloat.hidden = true;
+document.body.appendChild(lookupFloat);
+function selectedReaderWord() {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return '';
+  const text = sel.toString().trim();
+  if (!/^[A-Za-z][A-Za-z'-]{0,40}$/.test(text)) return '';
+  const node = sel.anchorNode;
+  const el = node && node.nodeType === 3 ? node.parentNode : node;
+  const textRoot = document.getElementById('text');
+  if (!el || !textRoot || !textRoot.contains(el)) return '';
+  return text;
+}
+let lookupFloatTimer = null;
+function updateLookupFloat() {
+  const word = selectedReaderWord();
+  if (!word) { lookupFloat.hidden = true; return; }
+  try {
+    const sel = window.getSelection();
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    lookupFloat.textContent = '🔍 ' + word;
+    lookupFloat.style.left = Math.max(8, Math.min(window.innerWidth - 120, rect.left)) + 'px';
+    lookupFloat.style.top = Math.max(8, Math.min(window.innerHeight - 50, rect.bottom + 8)) + 'px';
+    lookupFloat.hidden = false;
+  } catch (e) { lookupFloat.hidden = true; }
+}
+document.addEventListener('selectionchange', () => {
+  if (lookupFloatTimer) clearTimeout(lookupFloatTimer);
+  lookupFloatTimer = setTimeout(() => { lookupFloatTimer = null; updateLookupFloat(); }, 120);
+});
+lookupFloat.addEventListener('click', () => {
+  const word = selectedReaderWord();
+  if (word) lookupWord(word);
+  try { window.getSelection().removeAllRanges(); } catch (e) {}
+  lookupFloat.hidden = true;
+});
+
+setTimeout(updateReaderProgress, 0);
 
 // Initial setup / restore
 buildChapterSelect();
